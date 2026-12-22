@@ -1,3 +1,4 @@
+import RideCTA from "./RideCTA";
 import Testimonials from "./Testimonials";
 import Footer from "./Footer";
 import React, { useState, useEffect, useRef } from "react";
@@ -469,13 +470,7 @@ function App() {
             ))}
           </div>
         </section>
-        <section className="section final">
-          <h2>Ready for your next ride?</h2>
-          <button className="btn" onClick={() => shop(5)}>
-            Explore Cycles
-            <ArrowRight />
-          </button>
-        </section>
+        <RideCTA shop={shop} />
       </main>
       <Footer {...{ open, shop, country, currency, link }} />
       {panel && (
