@@ -46,7 +46,7 @@ function useSaved(key, initial) {
   }, [val]);
   return [val, set];
 }
-const gear = products.slice(6);
+const gear = [6, 8, 9, 10, 7, 11].map((id) => products[id]);
 function Hero({ shop }) {
   const [index, set] = useState(0),
     start = useRef();
@@ -276,7 +276,6 @@ function App() {
           </h3>
           <p>{p.details}</p>
           <strong>{money(price(p))}</strong>
-          {!p.bike && discount && <del>{money(price(p, false))}</del>}
         </button>
       </article>
     );
@@ -511,6 +510,40 @@ function App() {
             </div>
           </div>
         </section>
+        <section
+          id="gear"
+          className="section accessory-section"
+          aria-labelledby="gear-title"
+        >
+          <div className="wrap reveal">
+            <h2 id="gear-title">Cycling Accessories</h2>
+            <button
+              className="gear-deal"
+              onClick={() => open("Accessory offer")}
+            >
+              <Tag />
+              Save 30% on accessories with any cycle
+              <ArrowUpRight />
+            </button>
+            <div className="accessory-grid">
+              {gear.map((p) => (
+                <article key={p.id}>
+                  {favorite(p)}
+                  <button className="accessory-tile" onClick={() => details(p)}>
+                    <img src={p.img} alt="" loading="lazy" />
+                    <span className="accessory-info">
+                      <b>{p.name.split(" ").slice(1).join(" ")}</b>
+                      <span>
+                        {discount && <del>{money(price(p, false))}</del>}
+                        {money(price(p))}
+                      </span>
+                    </span>
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
         <section id="shop" className="wrap section reveal">
           <div className="heading">
             <h2>{choices[category] || "All Cycles"}</h2>
@@ -535,16 +568,6 @@ function App() {
           </div>
         </section>
         <About {...{ open, shop, showQuestion }} />
-        <section id="gear" className="wrap section reveal">
-          <div className="heading">
-            <h2>Accessories</h2>
-            <button onClick={() => open("Accessory offer")}>
-              <Tag />
-              30% off with a cycle
-            </button>
-          </div>
-          <div className="grid">{gear.map(card)}</div>
-        </section>
         <Testimonials details={details} />
         <FAQ active={active} showQuestion={showQuestion} />
         <RideCTA shop={shop} />

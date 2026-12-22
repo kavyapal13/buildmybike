@@ -15,6 +15,9 @@ export const products = [
   ["Apex Helmet", 1990, "Adjustable · 54–58 cm", []],
   ["Flow Bottle", 590, "650 ml · Squeeze cap", []],
   ["Vista Sunglasses", 1490, "Amber mirror · Adult fit", []],
+  ["Beam Front Light", 990, "LED · Handlebar mount", []],
+  ["Cruise Saddle", 1590, "Padded seat · Twin rails", []],
+  ["Grip Gloves", 1290, "Full finger · Medium", []],
 ].map(([name, price, details, cats], id) => ({
   id,
   name,
@@ -75,7 +78,7 @@ export const faq = [
     id: "offer",
     question: "How do I get 30% off accessories?",
     answer:
-      "Add a cycle to your bag, then choose a helmet, bottle or sunglasses. The discount applies automatically to all three. If you remove the last cycle, accessories return to their regular prices.",
+      "Add a cycle to your bag, then choose any accessories. You’ll automatically save 30% on each accessory in the same order. If you remove the last cycle, accessories return to their regular prices.",
   },
   {
     id: "delivery",

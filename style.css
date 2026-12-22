@@ -1050,19 +1050,11 @@ form input {
     scroll-behavior: auto;
   }
 }
-#gear .pic img {
-  width: 64%;
-}
 .pic {
   grid-template-rows: 100%;
 }
 .pic img {
   min-height: 0;
-}
-@media (max-width: 700px) {
-  #gear .pic img {
-    width: 80%;
-  }
 }
 footer {
   font-size: 14px;
@@ -2269,5 +2261,162 @@ footer .directory {
   }
   .about-gear {
     padding: 24px 20px;
+  }
+}
+.accessory-section {
+  background: #f3f7f2;
+  text-align: center;
+  padding: clamp(56px, 5vw, 88px) 0;
+}
+.accessory-section .wrap {
+  max-width: 1120px;
+}
+.gear-deal {
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 550;
+  line-height: 1.5;
+  margin: 12px 0 32px;
+  min-height: 36px;
+}
+.gear-deal svg {
+  width: 18px;
+  color: #c95200;
+}
+.accessory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 32px);
+}
+.accessory-grid article {
+  grid-column: auto;
+}
+.accessory-tile {
+  position: relative;
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  text-align: left;
+  background: #efefed;
+}
+.accessory-tile img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.55s;
+}
+.accessory-tile:hover img {
+  transform: scale(1.05);
+}
+.accessory-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  position: absolute;
+  inset: auto 5% 5%;
+  font-size: 14px;
+  color: #232323;
+  font-weight: 700;
+}
+.accessory-info b {
+  background: #fff;
+  border: 1px solid #aaa;
+  border-radius: 30px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  padding: 7px 14px;
+  transition: 0.2s;
+}
+.accessory-tile:hover b {
+  background: var(--o);
+  border-color: var(--o);
+}
+.accessory-info del {
+  font-weight: 500;
+  color: #555;
+  font-size: 0.85em;
+  margin: 0 6px 0 0;
+}
+.accessory-grid .fav {
+  width: 36px;
+  height: 36px;
+  top: 12px;
+  right: 12px;
+}
+.accessory-grid .fav svg {
+  width: 19px;
+}
+@media (max-width: 900px) {
+  .accessory-grid {
+    gap: 14px;
+  }
+  .accessory-info b {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+  .accessory-info {
+    font-size: 13px;
+  }
+  .accessory-info del {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .accessory-section {
+    padding: 40px 0;
+  }
+  .accessory-grid {
+    gap: 16px 8px;
+  }
+  .gear-deal {
+    font-size: 12px;
+    gap: 5px;
+    margin: 5px 0 16px;
+  }
+  .gear-deal svg {
+    width: 14px;
+  }
+  .accessory-tile {
+    overflow: visible;
+    background: none;
+  }
+  .accessory-tile img {
+    border-radius: 6px;
+  }
+  .accessory-info {
+    position: static;
+    flex-direction: column;
+    margin-top: 9px;
+    font-size: 12px;
+  }
+  .accessory-info b {
+    font-size: clamp(10px, 2.9vw, 13px);
+    letter-spacing: 0;
+    text-transform: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .accessory-tile:hover b {
+    background: transparent;
+    color: #be4e00;
+  }
+  .accessory-grid .fav {
+    top: 3px;
+    right: 3px;
+    width: 30px;
+    height: 30px;
+  }
+  .accessory-grid .fav svg {
+    width: 16px;
+  }
+}
+@media (min-width: 651px) {
+  .accessory-info > span:has(del) {
+    background: #fff;
+    border-radius: 24px;
+    padding: 5px 9px;
   }
 }
