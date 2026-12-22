@@ -1,3 +1,4 @@
+import Testimonials from "./Testimonials";
 import Footer from "./Footer";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -450,16 +451,7 @@ function App() {
           </div>
           <div className="grid">{gear.map(card)}</div>
         </section>
-        <section className="section review reveal">
-          <div className="wrap">
-            <small>Rider stories · Sample review</small>
-            <blockquote>
-              “My daughter picked the orange bike. I added a helmet and bottle,
-              and we could see exactly how much we saved before checkout.”
-            </blockquote>
-            Priya · Bengaluru
-          </div>
-        </section>
+        <Testimonials details={details} />
         <section className="wrap section faq reveal" id="faq">
           <h2>Frequently Asked Questions</h2>
           <div>
