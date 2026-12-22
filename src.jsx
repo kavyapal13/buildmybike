@@ -1,0 +1,721 @@
+import Footer from "./Footer";
+import React, { useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  ArrowRight,
+  ArrowLeft,
+  ArrowUpRight,
+  ChevronDown,
+  Globe,
+  Search,
+  Heart,
+  ShoppingBag,
+  Truck,
+  ShieldCheck,
+  Tags,
+  Headphones,
+  Menu,
+  X,
+  Plus,
+  Minus,
+  Tag,
+  Check,
+} from "lucide-react";
+import "@fontsource-variable/montserrat";
+import "./style.css";
+import { categories, products, markets, slides, faq } from "./data";
+
+function useSaved(key, initial) {
+  const [val, set] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? initial;
+    } catch {
+      return initial;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch {}
+  }, [val]);
+  return [val, set];
+}
+const gear = products.slice(6);
+function Hero({ shop }) {
+  const [index, set] = useState(0),
+    start = useRef();
+  const [photo, label, line, accent, copy, cta, cat] = slides[index];
+  const move = (dir) => set((index + dir + slides.length) % slides.length);
+  return (
+    <section
+      className="hero"
+      aria-label="Featured offers"
+      onTouchStart={(e) => (start.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        let diff = start.current - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 65) move(Math.sign(diff));
+      }}
+    >
+      {slides.map(([img], i) => (
+        <img
+          key={img}
+          src={"/" + img + ".webp"}
+          alt=""
+          className={index === i ? "on" : ""}
+          fetchPriority={i ? "low" : "high"}
+        />
+      ))}
+      <div className="wrap heroInner">
+        <div key={photo} className="copy" aria-live="polite">
+          <small>{label}</small>
+          <h1>
+            {line}
+            <br />
+            <em>{accent}</em>
+          </h1>
+          <p>{copy}</p>
+          <div className="actions">
+            <button className="btn" onClick={() => shop(cat)}>
+              {cta}
+              <ArrowRight />
+            </button>
+            <a href="#categories" className="btn outline">
+              Explore Cycles
+            </a>
+          </div>
+        </div>
+        <div className="controls">
+          <button aria-label="Previous slide" onClick={() => move(-1)}>
+            <ArrowLeft />
+          </button>
+          <button aria-label="Next slide" onClick={() => move(1)}>
+            <ArrowRight />
+          </button>
+          <b>0{index + 1}</b>
+          <div>
+            {slides.map((s, i) => (
+              <button
+                key={i}
+                aria-label={"Slide " + (i + 1)}
+                onClick={() => set(i)}
+                className={index === i ? "active" : ""}
+              />
+            ))}
+          </div>
+          03
+        </div>
+      </div>
+    </section>
+  );
+}
+function Panel({ title, close, children }) {
+  const ref = useRef();
+  useEffect(() => {
+    let d = ref.current;
+    d.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      d.close();
+      document.body.style.overflow = "";
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === ref.current) close();
+      }}
+      aria-label={title}
+    >
+      <div className="sheet">
+        <div className="bar">
+          <h2>{title}</h2>
+          <button onClick={close} aria-label="Close">
+            <X />
+          </button>
+        </div>
+        {children}
+      </div>
+    </dialog>
+  );
+}
+function App() {
+  const [market, setMarket] = useSaved("country", 0),
+    [bag, setBag] = useSaved("bag", {}),
+    [likes, setLikes] = useSaved("likes", []);
+  const [panel, setPanel] = useState(""),
+    [category, setCategory] = useState(5),
+    [item, select] = useState(products[0]),
+    [extras, setExtras] = useState([]),
+    [query, search] = useState(""),
+    [menu, toggle] = useState(false);
+  const [country, currency, rate] = markets[market];
+  const money = (n) =>
+    new Intl.NumberFormat(market ? "en-US" : "en-IN", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 0,
+    }).format(n);
+  const rows = products.filter((p) => bag[p.id]),
+    discount = rows.some((p) => p.bike);
+  const price = (p, deal = discount) =>
+    Math.round(Math.round(p.price * rate) * (!p.bike && deal ? 0.7 : 1));
+  const sum = rows.reduce((n, p) => n + bag[p.id] * price(p), 0);
+  const savings = rows.reduce(
+    (n, p) => n + bag[p.id] * (price(p, false) - price(p)),
+    0,
+  );
+  const count = rows.reduce((n, p) => n + bag[p.id], 0);
+  function open(name) {
+    toggle(false);
+    setPanel(name);
+    search("");
+  }
+  function shop(c) {
+    open("");
+    if (c !== 6) setCategory(c);
+    document.getElementById(c === 6 ? "gear" : "shop").scrollIntoView();
+  }
+  function details(p) {
+    select(p);
+    setExtras([]);
+    open("Product details");
+  }
+  function add(ids) {
+    const next = { ...bag };
+    ids.forEach((id) => (next[id] = (next[id] || 0) + 1));
+    setBag(next);
+    open("Shopping bag");
+  }
+  const favorite = (p) => (
+    <button
+      aria-label={"Save " + p.name}
+      aria-pressed={likes.includes(p.id)}
+      className="fav"
+      onClick={() =>
+        setLikes(
+          likes.includes(p.id)
+            ? likes.filter((id) => id !== p.id)
+            : [...likes, p.id],
+        )
+      }
+    >
+      <Heart />
+    </button>
+  );
+  function card(p) {
+    return (
+      <article key={p.id}>
+        {favorite(p)}
+        <button className="card" onClick={() => details(p)}>
+          <div className="pic">
+            <img src={p.img} loading="lazy" alt="" />
+          </div>
+          <h3>
+            {p.name}
+            <ArrowUpRight />
+          </h3>
+          <p>{p.details}</p>
+          <strong>{money(price(p))}</strong>
+          {!p.bike && discount && <del>{money(price(p, false))}</del>}
+        </button>
+      </article>
+    );
+  }
+  const link = (label, id) => (
+    <a href={"#" + id} onClick={() => open("")}>
+      {label}
+    </a>
+  );
+  const links = (
+    <>
+      <button onClick={() => shop(0)}>Kids’ Cycles</button>
+      {link("Accessories", "gear")}
+      {link("About Us", "about")}
+      <button className="offer" onClick={() => open("Accessory offer")}>
+        <Tag />
+        Offers
+      </button>
+    </>
+  );
+  const choices = [...categories, "All Cycles"];
+  const list =
+    panel === "Wishlist"
+      ? products.filter((p) => likes.includes(p.id))
+      : products.filter((p) =>
+          [
+            p.name,
+            p.details,
+            ...p.cats.map((i) => categories[i]),
+            p.bike ? "bike cycle" : "accessories gear",
+          ]
+            .join(" ")
+            .toLowerCase()
+            .includes(query.trim().toLowerCase()),
+        );
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          observer.unobserve(e.target);
+        }
+      }),
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    const close = (e) => {
+      if (!e.target.closest(".dropdown")) toggle(false);
+    };
+    document.addEventListener("click", close);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("click", close);
+    };
+  }, []);
+  return (
+    <>
+      <header id="top">
+        <div className="promo">
+          <div className="wrap">
+            <button onClick={() => open("Accessory offer")}>
+              <Tags />
+              Get <b>30% OFF</b> accessories with any cycle purchase
+            </button>
+            <button onClick={() => open("Country & currency")}>
+              <Globe />
+              {country} ({currency})<ChevronDown />
+            </button>
+          </div>
+        </div>
+        <div className="wrap nav">
+          <button
+            className="mobile"
+            aria-label="Menu"
+            onClick={() => open("Menu")}
+          >
+            <Menu />
+          </button>
+          <a href="#top">
+            <img className="logo" src="/logo.svg" alt="Buildmybike" />
+          </a>
+          <nav>
+            <div
+              className="dropdown"
+              onKeyDown={(e) => {
+                if (e.key === "Escape") toggle(false);
+              }}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) toggle(false);
+              }}
+            >
+              <button aria-expanded={menu} onClick={() => toggle(!menu)}>
+                Cycles
+                <ChevronDown />
+              </button>
+              {menu && (
+                <div>
+                  {choices.map((c, i) => (
+                    <button key={i} onClick={() => shop(i)}>
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            {links}
+          </nav>
+          <div className="icons">
+            <button aria-label="Search" onClick={() => open("Search")}>
+              <Search />
+            </button>
+            <button aria-label="Wishlist" onClick={() => open("Wishlist")}>
+              <Heart />
+              {likes.length > 0 && <i>{likes.length}</i>}
+            </button>
+            <button
+              aria-label="Shopping bag"
+              onClick={() => open("Shopping bag")}
+            >
+              <ShoppingBag />
+              <i>{count}</i>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main>
+        <Hero shop={shop} />
+        <div className="trust">
+          <div className="wrap">
+            {[
+              [Truck, "Global Delivery", "India, USA & Australia"],
+              [ShieldCheck, "Quality Checked", "Before dispatch"],
+              [Tags, "Accessory Savings", "30% off with a cycle"],
+              [Headphones, "Rider Support", "Sizing & setup help"],
+            ].map(([Icon, title, sub], i) => (
+              <a
+                key={title}
+                href={["#delivery", "#assembly", "#gear", "#faq"][i]}
+              >
+                <Icon />
+                <div>
+                  <b>{title}</b>
+                  <span>{sub}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+        <section id="categories" className="wrap section">
+          <div className="heading">
+            <h2>Shop by Category</h2>
+            <button onClick={() => shop(5)}>
+              View All Cycles <ArrowRight />
+            </button>
+          </div>
+          <div className="categories">
+            {categories.map((c, i) => (
+              <button key={i} onClick={() => shop(i)}>
+                <img
+                  src={i ? "/c" + (i - 1) + ".webp" : "/hero.webp"}
+                  loading="lazy"
+                  alt=""
+                />
+                <span>
+                  {c}
+                  <ArrowUpRight />
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+        <section id="shop" className="wrap section reveal">
+          <div className="heading">
+            <h2>{choices[category] || "All Cycles"}</h2>
+            <select
+              aria-label="Filter cycles"
+              value={category === 6 ? 5 : category}
+              onChange={(e) => setCategory(+e.target.value)}
+            >
+              {choices.map((c, i) => (
+                <option value={i} key={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="grid">
+            {products
+              .filter(
+                (p) => p.bike && (category >= 5 || p.cats.includes(category)),
+              )
+              .map(card)}
+          </div>
+        </section>
+        <section className="wrap feature section reveal">
+          <img loading="lazy" src="/hero.webp" alt="Young rider on a trail" />
+          <div>
+            <small>Kids’ cycles</small>
+            <h2>
+              Room to grow.
+              <br />
+              Ready to ride.
+            </h2>
+            <p>
+              From a 20-inch single-speed for park paths to a 24-inch trail bike
+              with gears, choose a ride that fits them today.
+            </p>
+            <button className="btn" onClick={() => shop(0)}>
+              Buy Kids’ Cycles <ArrowRight />
+            </button>
+          </div>
+        </section>
+        <section id="about" className="wrap section center reveal">
+          <small>About Buildmybike</small>
+          <h2>One shop for the whole ride.</h2>
+          <p>
+            We started Buildmybike to make buying a first bike simpler. Pick a
+            cycle for the way you ride, then add the gear you’ll use. A helmet
+            for the commute, a bottle for the trail or sunglasses for the long
+            way home.
+          </p>
+        </section>
+        <section id="gear" className="wrap section reveal">
+          <div className="heading">
+            <h2>Accessories</h2>
+            <button onClick={() => open("Accessory offer")}>
+              <Tag />
+              30% off with a cycle
+            </button>
+          </div>
+          <div className="grid">{gear.map(card)}</div>
+        </section>
+        <section className="section review reveal">
+          <div className="wrap">
+            <small>Rider stories · Sample review</small>
+            <blockquote>
+              “My daughter picked the orange bike. I added a helmet and bottle,
+              and we could see exactly how much we saved before checkout.”
+            </blockquote>
+            Priya · Bengaluru
+          </div>
+        </section>
+        <section className="wrap section faq reveal" id="faq">
+          <h2>Frequently Asked Questions</h2>
+          <div>
+            {faq.map(([q, a], i) => (
+              <details
+                key={q}
+                id={["size", "offer", "delivery", "assembly"][i]}
+              >
+                <summary>
+                  {q}
+                  <Plus />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+        <section className="section final">
+          <h2>Ready for your next ride?</h2>
+          <button className="btn" onClick={() => shop(5)}>
+            Explore Cycles
+            <ArrowRight />
+          </button>
+        </section>
+      </main>
+      <Footer {...{ open, shop, country, currency, link }} />
+      {panel && (
+        <Panel key={panel} title={panel} close={() => open("")}>
+          {panel === "Privacy" && (
+            <p>
+              This preview saves your wishlist, shopping bag and country in this
+              browser. Clear site data to remove them. Checkout details are
+              discarded when you close the form. Social sharing opens a
+              third-party site and shares only the preview link, which requires
+              access.
+            </p>
+          )}
+          {panel === "Menu" && (
+            <div className="links">
+              <button onClick={() => shop(5)}>All Cycles</button>
+              {links}
+              {link("FAQs", "faq")}
+              <button onClick={() => open("Country & currency")}>
+                {country} ({currency})
+              </button>
+            </div>
+          )}
+          {panel === "Country & currency" && (
+            <div className="links">
+              {markets.map(([c, code], i) => (
+                <button
+                  key={code}
+                  onClick={() => {
+                    setMarket(i);
+                    open("");
+                  }}
+                >
+                  {c} ({code}) {i === market && <Check />}
+                </button>
+              ))}
+            </div>
+          )}
+          {panel === "Accessory offer" && (
+            <>
+              <img
+                className="banner"
+                src="/slide1.webp"
+                alt="Cycling accessories"
+              />
+              <h2>Save 30% on gear</h2>
+              <p>{faq[1][1]}</p>
+              <button className="btn" onClick={() => shop(6)}>
+                Shop Accessories
+                <ArrowRight />
+              </button>
+              <button className="btn dark" onClick={() => shop(5)}>
+                Explore Cycles
+              </button>
+            </>
+          )}
+          {["Search", "Wishlist"].includes(panel) && (
+            <>
+              {panel === "Search" && (
+                <input
+                  autoFocus
+                  type="search"
+                  placeholder="Search cycles and accessories"
+                  aria-label="Search products"
+                  value={query}
+                  onChange={(e) => search(e.target.value)}
+                />
+              )}
+              {list.map((p) => (
+                <div key={p.id} className="row">
+                  <button onClick={() => details(p)}>
+                    <img src={p.img} alt="" />
+                    {p.name}
+                  </button>
+                  {favorite(p)}
+                </div>
+              ))}
+              {!list.length && (
+                <>
+                  <p>
+                    {panel === "Wishlist"
+                      ? "Tap a heart to save a product."
+                      : "No matches. Try “kids” or “helmet”."}
+                  </p>
+                  <button className="btn" onClick={() => shop(5)}>
+                    Explore Cycles
+                  </button>
+                </>
+              )}
+            </>
+          )}
+          {panel === "Product details" && (
+            <>
+              <img className="large" src={item.img} alt={item.name} />
+              <h2>{item.name}</h2>
+              <p>{item.details}</p>
+              <strong>{money(price(item))}</strong>
+              {item.bike ? (
+                <>
+                  <h3>Add accessories · Save 30%</h3>
+                  {gear.map((p) => (
+                    <label className="row" key={p.id}>
+                      <input
+                        type="checkbox"
+                        onChange={(e) =>
+                          setExtras(
+                            e.target.checked
+                              ? [...extras, p.id]
+                              : extras.filter((id) => id !== p.id),
+                          )
+                        }
+                      />
+                      <img src={p.img} alt="" />
+                      {p.name}
+                      <span>
+                        <del>{money(price(p, false))}</del>{" "}
+                        {money(price(p, true))}
+                      </span>
+                    </label>
+                  ))}
+                </>
+              ) : (
+                <p>{money(price(item, true))} with any cycle in your bag.</p>
+              )}
+              <button className="btn" onClick={() => add([item.id, ...extras])}>
+                Add to Bag ·{" "}
+                {money(
+                  price(item) +
+                    extras.reduce(
+                      (sum, id) => sum + price(products[id], true),
+                      0,
+                    ),
+                )}
+                <ShoppingBag />
+              </button>
+            </>
+          )}
+          {panel === "Shopping bag" &&
+            (!count ? (
+              <>
+                <p>Your bag is empty.</p>
+                <button className="btn" onClick={() => shop(5)}>
+                  Explore Cycles
+                </button>
+              </>
+            ) : (
+              <>
+                {rows.map((p) => (
+                  <div className="row" key={p.id}>
+                    <img src={p.img} alt="" />
+                    <div>
+                      {p.name}
+                      <div className="qty">
+                        {[-1, 1].map((dir) => (
+                          <React.Fragment key={dir}>
+                            {dir === 1 && bag[p.id]}
+                            <button
+                              aria-label={
+                                (dir === 1 ? "Increase " : "Decrease ") + p.name
+                              }
+                              onClick={() =>
+                                setBag({ ...bag, [p.id]: bag[p.id] + dir })
+                              }
+                            >
+                              {dir === 1 ? <Plus /> : <Minus />}
+                            </button>
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    </div>
+                    <span>{money(price(p) * bag[p.id])}</span>
+                  </div>
+                ))}
+                <p>
+                  {savings > 0
+                    ? "You save " + money(savings) + " on accessories."
+                    : discount
+                      ? "Add gear to save 30% on accessories."
+                      : "Add a cycle for 30% off accessories."}
+                </p>
+                <button onClick={() => shop(discount ? 6 : 5)}>
+                  {discount ? "Browse accessories" : "Browse cycles"}
+                  <ArrowRight />
+                </button>
+                <button className="btn" onClick={() => open("Checkout")}>
+                  Checkout · {money(sum)}
+                </button>
+              </>
+            ))}
+          {panel === "Checkout" && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                open("Demo complete");
+              }}
+            >
+              <b>
+                {count} items · {money(sum)} subtotal
+              </b>
+              <p>
+                Demo checkout for {country}. Use sample details. No payment,
+                delivery or order will be processed.
+              </p>
+              {["Name", "Email", "Street address", "City", "Postal code"].map(
+                (s, i) => (
+                  <label key={s}>
+                    {s}
+                    <input
+                      type={i === 1 ? "email" : "text"}
+                      required
+                      pattern={i === 1 ? undefined : ".*\\S.*"}
+                    />
+                  </label>
+                ),
+              )}
+              <button className="btn">Complete demo checkout</button>
+            </form>
+          )}
+          {panel === "Demo complete" && (
+            <>
+              <p>
+                No order was submitted or charged. Your bag is saved on this
+                device.
+              </p>
+              <button className="btn" onClick={() => open("Shopping bag")}>
+                Return to bag
+              </button>
+            </>
+          )}
+        </Panel>
+      )}
+    </>
+  );
+}
+createRoot(document.getElementById("root")).render(<App />);
