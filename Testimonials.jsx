@@ -1,3 +1,4 @@
+import Photo from "./Photo";
 import React, { useState, useRef, useEffect } from "react";
 import { Pause, Play, ArrowUpRight } from "lucide-react";
 import { products } from "./data";
@@ -69,7 +70,7 @@ function DeliveryRow({ row, paused, details }) {
                 tabIndex={copy === 1 ? 0 : -1}
                 onClick={() => details(bike)}
               >
-                <img
+                <Photo
                   src={"/delivery" + photo + ".webp"}
                   loading="lazy"
                   alt=""

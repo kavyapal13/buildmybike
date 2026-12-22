@@ -1,3 +1,4 @@
+import Photo from "./Photo";
 import About, { OurStory } from "./About";
 import FAQ, { useFAQ } from "./FAQ";
 import RideCTA from "./RideCTA";
@@ -54,6 +55,7 @@ function Hero({ shop }) {
   const [paused, setPaused] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const [inView, setInView] = useState(true);
   useEffect(() => {
@@ -89,22 +91,28 @@ function Hero({ shop }) {
         if (Math.abs(diff) > 65) move(Math.sign(diff));
       }}
     >
+      <Photo
+        src="/family-ride.webp"
+        alt=""
+        className="ride-film ride-poster"
+        fetchPriority="high"
+      />
       <video
         ref={video}
-        className="ride-film"
+        className={playing && !failed ? "ride-film playing" : "ride-film"}
+        onPlaying={() => setPlaying(true)}
         aria-hidden="true"
         muted
         loop
         playsInline
         preload="none"
-        poster="/family-ride.webp"
         src="/family-ride.mp4"
         onError={() => setFailed(true)}
       />
       {slides.map(
         ([img], i) =>
           i > 0 && (
-            <img
+            <Photo
               key={img}
               src={"/" + img + ".webp"}
               alt=""
@@ -268,7 +276,7 @@ function App() {
         {favorite(p)}
         <button className="card" onClick={() => details(p)}>
           <div className="pic">
-            <img src={p.img} loading="lazy" alt="" />
+            <Photo src={p.img} loading="lazy" alt="" />
           </div>
           <h3>
             {p.name}
@@ -441,7 +449,7 @@ function App() {
           <div className="categories">
             {categories.map((c, i) => (
               <button key={i} onClick={() => shop(i)}>
-                <img
+                <Photo
                   src={i ? "/c" + (i - 1) + ".webp" : "/hero.webp"}
                   loading="lazy"
                   alt=""
@@ -484,7 +492,7 @@ function App() {
         >
           <div className="wrap kids-layout reveal">
             <div className="kids-photo">
-              <img
+              <Photo
                 src="/kids-park.webp"
                 alt="Girl in a mint helmet riding her bike through the park"
                 loading="lazy"
@@ -525,7 +533,7 @@ function App() {
               </div>
             </div>
             <div className="kids-photo">
-              <img
+              <Photo
                 src="/kids-trail.webp"
                 alt="Boy riding an orange mountain bike along a sunny path"
                 loading="lazy"
@@ -554,7 +562,7 @@ function App() {
                 <article key={p.id}>
                   {favorite(p)}
                   <button className="accessory-tile" onClick={() => details(p)}>
-                    <img src={p.img} alt="" loading="lazy" />
+                    <Photo src={p.img} alt="" loading="lazy" />
                     <span className="accessory-info">
                       <b>{p.name.split(" ").slice(1).join(" ")}</b>
                       <span>
@@ -615,7 +623,7 @@ function App() {
           )}
           {panel === "Accessory offer" && (
             <>
-              <img
+              <Photo
                 className="banner"
                 src="/slide1.webp"
                 alt="Cycling accessories"
@@ -646,7 +654,7 @@ function App() {
               {list.map((p) => (
                 <div key={p.id} className="row">
                   <button onClick={() => details(p)}>
-                    <img src={p.img} alt="" />
+                    <Photo src={p.img} alt="" />
                     {p.name}
                   </button>
                   {favorite(p)}
@@ -668,7 +676,7 @@ function App() {
           )}
           {panel === "Product details" && (
             <>
-              <img className="large" src={item.img} alt={item.name} />
+              <Photo className="large" src={item.img} alt={item.name} />
               <h2>{item.name}</h2>
               <p>{item.details}</p>
               <strong>{money(price(item))}</strong>
@@ -687,7 +695,7 @@ function App() {
                           )
                         }
                       />
-                      <img src={p.img} alt="" />
+                      <Photo src={p.img} alt="" />
                       {p.name}
                       <span>
                         <del>{money(price(p, false))}</del>{" "}
@@ -724,7 +732,7 @@ function App() {
               <>
                 {rows.map((p) => (
                   <div className="row" key={p.id}>
-                    <img src={p.img} alt="" />
+                    <Photo src={p.img} alt="" />
                     <div>
                       {p.name}
                       <div className="qty">

@@ -1,3 +1,4 @@
+import Photo from "./Photo";
 import React, { useRef } from "react";
 import { ArrowRight } from "lucide-react";
 
@@ -48,7 +49,7 @@ function Snapshot({ index }) {
       onPointerCancel={reset}
       onPointerUp={reset}
     >
-      <img
+      <Photo
         src={"/print" + index + ".webp"}
         loading="lazy"
         alt=""

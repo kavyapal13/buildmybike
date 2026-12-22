@@ -1,3 +1,4 @@
+import Photo from "./Photo";
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 
@@ -9,12 +10,12 @@ export default function About({ open, shop, showQuestion }) {
       aria-labelledby="about-title"
     >
       <div className="about-photos">
-        <img
+        <Photo
           src="/c2.webp"
           loading="lazy"
           alt="Road cyclist riding in the mountains"
         />
-        <img
+        <Photo
           src="/about-city.webp"
           loading="lazy"
           alt="City rider with her bicycle"
@@ -26,8 +27,8 @@ export default function About({ open, shop, showQuestion }) {
           One bike shop.
           <br />
           <span className="about-faces" aria-hidden="true">
-            <img src="/kids-park.webp" alt="" loading="lazy" />
-            <img src="/c0.webp" alt="" loading="lazy" />
+            <Photo src="/kids-park.webp" alt="" loading="lazy" />
+            <Photo src="/c0.webp" alt="" loading="lazy" />
           </span>
           Every rider<span className="period">.</span>
         </h2>
@@ -53,14 +54,14 @@ export default function About({ open, shop, showQuestion }) {
           </button>
           <div aria-hidden="true">
             {["/p6.webp", "/p7.webp", "/p8.webp"].map((src) => (
-              <img key={src} src={src} loading="lazy" alt="" />
+              <Photo key={src} src={src} loading="lazy" alt="" />
             ))}
           </div>
         </div>
       </div>
       <div className="about-lines" aria-hidden="true" />
       <button className="about-fit" onClick={() => showQuestion("size")}>
-        <img
+        <Photo
           src="/about-fit.webp"
           loading="lazy"
           alt="A parent adjusting a child’s bike helmet"
@@ -77,7 +78,7 @@ export default function About({ open, shop, showQuestion }) {
 export function OurStory({ shop }) {
   return (
     <div className="brand-story">
-      <img
+      <Photo
         src="/about-fit.webp"
         alt="A father helping his daughter get ready to ride"
       />

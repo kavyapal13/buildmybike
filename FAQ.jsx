@@ -1,3 +1,4 @@
+import Photo from "./Photo";
 import React, { useEffect, useState } from "react";
 import { faq } from "./data";
 
@@ -54,7 +55,7 @@ export default function FAQ({ active, showQuestion }) {
           Find the right bike size, check delivery options and get ready for
           your first ride.
         </p>
-        <img src="/faq.webp" loading="lazy" alt="" />
+        <Photo src="/faq.webp" loading="lazy" alt="" />
       </div>
       <div className="questions">
         {faq.map(({ id, question, answer }) => {

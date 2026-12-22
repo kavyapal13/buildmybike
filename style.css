@@ -1864,7 +1864,14 @@ footer .directory {
   opacity: 0;
   transition: opacity 0.6s;
 }
-.family .ride-film {
+.hero > img.ride-poster {
+  left: auto;
+  bottom: auto;
+  width: 82%;
+  object-position: center;
+}
+.family > img.ride-poster,
+.family .ride-film.playing {
   opacity: 1;
 }
 .hero.family:after {
@@ -1935,6 +1942,7 @@ footer .directory {
   .heroInner {
     padding-top: 0;
   }
+  .hero > img.ride-poster,
   .ride-film {
     width: 100%;
     height: 65%;
@@ -1986,7 +1994,8 @@ footer .directory {
   display: grid;
   grid-template-columns: 34fr 66fr;
   gap: var(--frame);
-  min-height: clamp(320px, 26vw, 440px);
+  grid-template-rows: minmax(0, 1fr);
+  height: clamp(320px, 26vw, 440px);
 }
 .about-photos img,
 .about-fit img {
@@ -1996,10 +2005,6 @@ footer .directory {
   object-fit: cover;
   min-width: 0;
   min-height: 0;
-}
-.about-photos img {
-  height: 0;
-  min-height: 100%;
 }
 .about-photos img:first-child {
   object-position: 44% 50%;
