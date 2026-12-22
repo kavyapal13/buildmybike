@@ -360,7 +360,6 @@ h2 {
 }
 .categories,
 .grid,
-.feature,
 .faq {
   display: grid;
   gap: 24px;
@@ -464,24 +463,6 @@ h3 {
 del {
   color: #777;
   margin-left: 8px;
-}
-.feature {
-  grid-template-columns: 1fr 1fr;
-  background: #212121;
-  color: white;
-  gap: 0;
-}
-.feature img {
-  height: 100%;
-  object-fit: cover;
-  object-position: 78%;
-}
-.feature > div {
-  padding: 12%;
-}
-.feature p {
-  color: #ddd;
-  margin-bottom: 28px;
 }
 small + h2 {
   margin-top: 22px;
@@ -600,24 +581,6 @@ h3 {
 del {
   color: #777;
   margin-left: 8px;
-}
-.feature {
-  grid-template-columns: 1fr 1fr;
-  background: #212121;
-  color: white;
-  gap: 0;
-}
-.feature img {
-  height: 100%;
-  object-fit: cover;
-  object-position: 78%;
-}
-.feature > div {
-  padding: 12%;
-}
-.feature p {
-  color: #ddd;
-  margin-bottom: 28px;
 }
 small + h2 {
   margin-top: 22px;
@@ -858,9 +821,6 @@ form input {
     font-size: 18px;
     padding: 16px;
   }
-  .feature > div {
-    padding: 32px;
-  }
 
   footer .wrap {
     flex-wrap: wrap;
@@ -1064,16 +1024,6 @@ form input {
     font-size: 12px;
     min-height: 38px;
     margin: 0;
-  }
-  .feature {
-    display: block;
-  }
-  .feature img {
-    height: 250px;
-    width: 100%;
-  }
-  .feature > div {
-    padding: 24px;
   }
   .center p {
     font-size: 15px;
@@ -1725,5 +1675,155 @@ footer .directory {
   }
   .answer p {
     padding: 0 16px 18px;
+  }
+}
+.kids-band {
+  background: #f5f4f0;
+  padding: clamp(64px, 6vw, 110px) 0;
+}
+.kids-layout {
+  display: grid;
+  grid-template-columns: 27fr 35fr 30fr;
+  align-items: start;
+  column-gap: 4%;
+}
+.kids-photo {
+  aspect-ratio: 0.9;
+  border-radius: clamp(16px, 2vw, 32px);
+  overflow: hidden;
+}
+.kids-photo:last-child {
+  aspect-ratio: 0.93;
+  margin-top: 21%;
+}
+.kids-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+.kids-photo:hover img {
+  transform: scale(1.045);
+}
+.kids-copy {
+  align-self: center;
+  padding: 8px 0;
+}
+.kids-copy h2 {
+  font-size: clamp(46px, 5.12vw, 82px);
+  color: #1e1e1c;
+  font-weight: 740;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+  margin: 22px 0 0;
+}
+.kids-copy h2 span {
+  display: inline-block;
+  position: relative;
+}
+.kids-copy h2 svg {
+  position: absolute;
+  left: 0;
+  bottom: -0.24em;
+  width: 100%;
+  height: 0.24em;
+  color: var(--o);
+}
+.kids-copy p {
+  max-width: 410px;
+  color: #494946;
+  line-height: 1.55;
+  font-size: clamp(15px, 1.17vw, 18px);
+  margin: clamp(30px, 2.6vw, 42px) 0 26px;
+}
+.kids-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.8vw, 32px);
+  flex-wrap: wrap;
+}
+.kids-guide {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+}
+@media (max-width: 1100px) {
+  .kids-actions .btn {
+    padding: 0 16px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .kids-photo {
+    aspect-ratio: 0.78;
+  }
+  .kids-photo:last-child {
+    aspect-ratio: 0.84;
+    align-self: end;
+  }
+  .kids-layout {
+    grid-template-columns: 26fr 38fr 30fr;
+    column-gap: 3%;
+  }
+}
+@media (max-width: 900px) {
+  .kids-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+    max-width: 680px;
+  }
+  .kids-copy {
+    grid-area: 2/1/3/3;
+    text-align: center;
+    margin-top: 26px;
+    padding: 0;
+  }
+  .kids-copy small,
+  .kids-actions {
+    justify-content: center;
+  }
+  .kids-copy p {
+    margin: 30px auto 20px;
+  }
+  .kids-photo,
+  .kids-photo:last-child {
+    aspect-ratio: 0.93;
+    align-self: start;
+  }
+  .kids-photo:last-child {
+    margin-top: 12%;
+  }
+  .kids-copy h2 br {
+    display: none;
+  }
+  .kids-copy h2 span {
+    margin-left: 0;
+  }
+  .kids-band {
+    padding: 48px 0;
+  }
+}
+@media (max-width: 540px) {
+  .kids-layout {
+    gap: 0 12px;
+  }
+  .kids-photo,
+  .kids-photo:last-child {
+    aspect-ratio: 0.86;
+  }
+  .kids-copy h2 {
+    font-size: clamp(31px, 8.75vw, 45px);
+    margin-top: 16px;
+  }
+  .kids-copy p {
+    margin: 24px auto 18px;
+    font-size: 14px;
+  }
+  .kids-band {
+    padding: 36px 0;
+  }
+  .kids-guide {
+    font-size: 13px;
   }
 }

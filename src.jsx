@@ -401,6 +401,63 @@ function App() {
             ))}
           </div>
         </section>
+        <section
+          id="kids"
+          className="section kids-band"
+          aria-labelledby="kids-heading"
+        >
+          <div className="wrap kids-layout reveal">
+            <div className="kids-photo">
+              <img
+                src="/kids-park.webp"
+                alt="Girl in a mint helmet riding her bike through the park"
+                loading="lazy"
+              />
+            </div>
+            <div className="kids-copy">
+              <small>Kids’ cycles</small>
+              <h2 id="kids-heading">
+                Just one{" "}
+                <br />
+                <span>
+                  more lap!
+                  <svg
+                    viewBox="0 0 300 22"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 18Q125 -4 295 9Q300 10 295 13Q138 6 4 21Q0 21 3 18Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+              </h2>
+              <p>
+                Pick a 20-inch bike for spins around the park or a 24-inch bike
+                with gears for their first trail ride.
+              </p>
+              <div className="kids-actions">
+                <button className="btn" onClick={() => shop(0)}>
+                  Buy Kids’ Cycles <ArrowRight />
+                </button>
+                <button
+                  className="kids-guide"
+                  onClick={() => showQuestion("size")}
+                >
+                  Size guide
+                </button>
+              </div>
+            </div>
+            <div className="kids-photo">
+              <img
+                src="/kids-trail.webp"
+                alt="Boy riding an orange mountain bike along a sunny path"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </section>
         <section id="shop" className="wrap section reveal">
           <div className="heading">
             <h2>{choices[category] || "All Cycles"}</h2>
@@ -422,24 +479,6 @@ function App() {
                 (p) => p.bike && (category >= 5 || p.cats.includes(category)),
               )
               .map(card)}
-          </div>
-        </section>
-        <section className="wrap feature section reveal">
-          <img loading="lazy" src="/hero.webp" alt="Young rider on a trail" />
-          <div>
-            <small>Kids’ cycles</small>
-            <h2>
-              Room to grow.
-              <br />
-              Ready to ride.
-            </h2>
-            <p>
-              From a 20-inch single-speed for park paths to a 24-inch trail bike
-              with gears, choose a ride that fits them today.
-            </p>
-            <button className="btn" onClick={() => shop(0)}>
-              Buy Kids’ Cycles <ArrowRight />
-            </button>
           </div>
         </section>
         <section id="about" className="wrap section center reveal">
