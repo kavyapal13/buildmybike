@@ -6,6 +6,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowRight,
+  Pause,
+  Play,
   ArrowLeft,
   ArrowUpRight,
   ChevronDown,
@@ -47,11 +49,38 @@ const gear = products.slice(6);
 function Hero({ shop }) {
   const [index, set] = useState(0),
     start = useRef();
+  const video = useRef(null);
+  const [paused, setPaused] = useState(
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [failed, setFailed] = useState(false);
+  const [inView, setInView] = useState(true);
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPaused(media.matches);
+    const observer = new IntersectionObserver(([entry]) =>
+      setInView(entry.isIntersecting),
+    );
+    observer.observe(video.current);
+    media.addEventListener("change", update);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", update);
+    };
+  }, []);
+  useEffect(() => {
+    const el = video.current;
+    if (index === 0 && inView && !paused && !failed) {
+      el.play().catch((error) => {
+        if (error.name !== "AbortError") setPaused(true);
+      });
+    } else el.pause();
+  }, [paused, index, inView, failed]);
   const [photo, label, line, accent, copy, cta, cat] = slides[index];
   const move = (dir) => set((index + dir + slides.length) % slides.length);
   return (
     <section
-      className="hero"
+      className={index === 0 ? "hero family" : "hero"}
       aria-label="Featured offers"
       onTouchStart={(e) => (start.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -59,15 +88,30 @@ function Hero({ shop }) {
         if (Math.abs(diff) > 65) move(Math.sign(diff));
       }}
     >
-      {slides.map(([img], i) => (
-        <img
-          key={img}
-          src={"/" + img + ".webp"}
-          alt=""
-          className={index === i ? "on" : ""}
-          fetchPriority={i ? "low" : "high"}
-        />
-      ))}
+      <video
+        ref={video}
+        className="ride-film"
+        aria-hidden="true"
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster="/family-ride.webp"
+        src="/family-ride.mp4"
+        onError={() => setFailed(true)}
+      />
+      {slides.map(
+        ([img], i) =>
+          i > 0 && (
+            <img
+              key={img}
+              src={"/" + img + ".webp"}
+              alt=""
+              className={index === i ? "on" : ""}
+              fetchPriority={i ? "low" : "high"}
+            />
+          ),
+      )}
       <div className="wrap heroInner">
         <div key={photo} className="copy" aria-live="polite">
           <small>{label}</small>
@@ -87,6 +131,15 @@ function Hero({ shop }) {
             </a>
           </div>
         </div>
+        {index === 0 && !failed && (
+          <button
+            className="film-toggle"
+            aria-label={paused ? "Play family ride" : "Pause family ride"}
+            onClick={() => setPaused(!paused)}
+          >
+            {paused ? <Play /> : <Pause />}
+          </button>
+        )}
         <div className="controls">
           <button aria-label="Previous slide" onClick={() => move(-1)}>
             <ArrowLeft />
@@ -301,7 +354,7 @@ function App() {
             <Menu />
           </button>
           <a href="#top">
-            <img className="logo" src="/logo.svg" alt="Buildmybike" />
+            <img className="logo" src="/logo-light.svg" alt="Buildmybike" />
           </a>
           <nav>
             <div
@@ -417,8 +470,7 @@ function App() {
             <div className="kids-copy">
               <small>Kids’ cycles</small>
               <h2 id="kids-heading">
-                Just one{" "}
-                <br />
+                Just one <br />
                 <span>
                   more lap!
                   <svg

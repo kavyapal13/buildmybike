@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 230" fill="#fe770c">
+<g id="half"><path d="M203 150 156 57H78Q56 56 55 39Q56 23 76 21H175L157 0H71Q28 0 28 32Q28 59 61 68Q21 74 21 105Q21 146 70 146H167L154 123H75Q48 123 48 100Q48 79 73 78H144L181 146Z"/><path d="M213 70 178 32 189 27Z"/></g><use href="#half" transform="translate(437 0) scale(-1 1)"/>
+<text fill="#ffffff" font-family="Arial,sans-serif" font-weight="300" font-size="67" x="0" y="229" textLength="283" lengthAdjust="spacingAndGlyphs">BUILD MY</text>
+<g fill="none" stroke="#fe770c" stroke-width="5"><path d="M301 169V214A17 14 0 1 0 318 200L349 229 372 193M347 193V214M366 169V218Q366 228 380 228M395 191L376 210 397 229M400 212H435Q434 199 417 199A17 14 0 1 0 431 222"/></g><circle cx="347" cy="179" r="6"/></svg>

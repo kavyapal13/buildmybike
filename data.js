@@ -27,10 +27,10 @@ export const products = [
 export const slides = [
   [
     "hero",
-    "Kids’ collection",
-    "Small riders.",
-    "Big adventures.",
-    "From the first pedal to the next big trail.",
+    "Family rides",
+    "Ride together.",
+    "Grow together.",
+    "Find a bike for every rider in the family.",
     "Buy Kids’ Cycles",
     0,
   ],
