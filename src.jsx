@@ -510,6 +510,30 @@ function App() {
             </div>
           </div>
         </section>
+        <section id="shop" className="wrap section reveal">
+          <div className="heading">
+            <h2>{choices[category] || "All Cycles"}</h2>
+            <select
+              aria-label="Filter cycles"
+              value={category === 6 ? 5 : category}
+              onChange={(e) => setCategory(+e.target.value)}
+            >
+              {choices.map((c, i) => (
+                <option value={i} key={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="grid">
+            {products
+              .filter(
+                (p) => p.bike && (category >= 5 || p.cats.includes(category)),
+              )
+              .map(card)}
+          </div>
+        </section>
+        <About {...{ open, shop, showQuestion }} />
         <section
           id="gear"
           className="section accessory-section"
@@ -544,30 +568,6 @@ function App() {
             </div>
           </div>
         </section>
-        <section id="shop" className="wrap section reveal">
-          <div className="heading">
-            <h2>{choices[category] || "All Cycles"}</h2>
-            <select
-              aria-label="Filter cycles"
-              value={category === 6 ? 5 : category}
-              onChange={(e) => setCategory(+e.target.value)}
-            >
-              {choices.map((c, i) => (
-                <option value={i} key={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="grid">
-            {products
-              .filter(
-                (p) => p.bike && (category >= 5 || p.cats.includes(category)),
-              )
-              .map(card)}
-          </div>
-        </section>
-        <About {...{ open, shop, showQuestion }} />
         <Testimonials details={details} />
         <FAQ active={active} showQuestion={showQuestion} />
         <RideCTA shop={shop} />
