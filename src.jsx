@@ -1,3 +1,4 @@
+import About, { OurStory } from "./About";
 import FAQ, { useFAQ } from "./FAQ";
 import RideCTA from "./RideCTA";
 import Testimonials from "./Testimonials";
@@ -533,16 +534,7 @@ function App() {
               .map(card)}
           </div>
         </section>
-        <section id="about" className="wrap section center reveal">
-          <small>About Buildmybike</small>
-          <h2>One shop for the whole ride.</h2>
-          <p>
-            We started Buildmybike to make buying a first bike simpler. Pick a
-            cycle for the way you ride, then add the gear you’ll use. A helmet
-            for the commute, a bottle for the trail or sunglasses for the long
-            way home.
-          </p>
-        </section>
+        <About {...{ open, shop, showQuestion }} />
         <section id="gear" className="wrap section reveal">
           <div className="heading">
             <h2>Accessories</h2>
@@ -563,6 +555,7 @@ function App() {
       />
       {panel && (
         <Panel key={panel} title={panel} close={() => open("")}>
+          {panel === "Our story" && <OurStory shop={shop} />}
           {panel === "Privacy" && (
             <p>
               This preview saves your wishlist, shopping bag and country in this
