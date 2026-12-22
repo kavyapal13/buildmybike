@@ -1,3 +1,4 @@
+import FAQ, { useFAQ } from "./FAQ";
 import RideCTA from "./RideCTA";
 import Testimonials from "./Testimonials";
 import Footer from "./Footer";
@@ -143,6 +144,7 @@ function Panel({ title, close, children }) {
   );
 }
 function App() {
+  const { active, showQuestion } = useFAQ();
   const [market, setMarket] = useSaved("country", 0),
     [bag, setBag] = useSaved("bag", {}),
     [likes, setLikes] = useSaved("likes", []);
@@ -357,6 +359,14 @@ function App() {
             ].map(([Icon, title, sub], i) => (
               <a
                 key={title}
+                onClick={
+                  i < 2
+                    ? (e) => {
+                        e.preventDefault();
+                        showQuestion(i === 0 ? "delivery" : "assembly");
+                      }
+                    : undefined
+                }
                 href={["#delivery", "#assembly", "#gear", "#faq"][i]}
               >
                 <Icon />
@@ -453,26 +463,13 @@ function App() {
           <div className="grid">{gear.map(card)}</div>
         </section>
         <Testimonials details={details} />
-        <section className="wrap section faq reveal" id="faq">
-          <h2>Frequently Asked Questions</h2>
-          <div>
-            {faq.map(([q, a], i) => (
-              <details
-                key={q}
-                id={["size", "offer", "delivery", "assembly"][i]}
-              >
-                <summary>
-                  {q}
-                  <Plus />
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <FAQ active={active} showQuestion={showQuestion} />
         <RideCTA shop={shop} />
       </main>
-      <Footer {...{ open, shop, country, currency, link }} />
+      <Footer
+        help={showQuestion}
+        {...{ open, shop, country, currency, link }}
+      />
       {panel && (
         <Panel key={panel} title={panel} close={() => open("")}>
           {panel === "Privacy" && (
@@ -517,7 +514,7 @@ function App() {
                 alt="Cycling accessories"
               />
               <h2>Save 30% on gear</h2>
-              <p>{faq[1][1]}</p>
+              <p>{faq.find((entry) => entry.id === "offer").answer}</p>
               <button className="btn" onClick={() => shop(6)}>
                 Shop Accessories
                 <ArrowRight />

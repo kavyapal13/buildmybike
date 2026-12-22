@@ -27,14 +27,10 @@ function Mark({ icon, label }) {
     </svg>
   );
 }
-export default function Footer({ open, shop, country, currency, link }) {
+export default function Footer({ help, open, shop, country, currency, link }) {
   const shareUrl = encodeURIComponent(
     window.location.origin + window.location.pathname,
   );
-  function help(id) {
-    document.getElementById(id).open = true;
-    document.getElementById(id).scrollIntoView({ block: "center" });
-  }
   return (
     <footer id="footer">
       <div className="wrap directory">

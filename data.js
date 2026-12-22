@@ -59,20 +59,40 @@ export const markets = [
   ["Australia", "AUD", 0.018],
 ];
 export const faq = [
-  [
-    "How do I choose a kids’ cycle?",
-    "Measure the rider’s height and inseam and check the bike’s standover height. Start with a wheel size the rider can comfortably balance, steer and stop. Check the fit in person before riding.",
-  ],
-  [
-    "How does the accessory offer work?",
-    "Add any cycle to your bag and get 30% off helmets, bottles and sunglasses in the same order. Removing the last cycle returns accessories to their regular prices.",
-  ],
-  [
-    "Where do you deliver?",
-    "Choose India, the United States or Australia in the country selector. Shipping availability, charges and delivery estimates need confirmation before purchase.",
-  ],
-  [
-    "Will my cycle need assembly?",
-    "Some components may need fitting after shipping. Have a qualified mechanic check the handlebar, pedals, wheels and brakes before your first ride.",
-  ],
+  {
+    id: "size",
+    question: "How do I choose the right bike size for my child?",
+    answer:
+      "Measure your child’s height and inside leg, then compare both with the bike’s size guide. On a test ride, check that they can reach the brakes, steer comfortably and put their feet down when they stop.",
+  },
+  {
+    id: "terrain",
+    question: "Which cycle suits the way I ride?",
+    answer:
+      "For paved roads and longer rides, try a road bike. A mountain bike gives you more grip on rough trails. For short trips around town, a city bike offers a more upright riding position.",
+  },
+  {
+    id: "offer",
+    question: "How do I get 30% off accessories?",
+    answer:
+      "Add a cycle to your bag, then choose a helmet, bottle or sunglasses. The discount applies automatically to all three. If you remove the last cycle, accessories return to their regular prices.",
+  },
+  {
+    id: "delivery",
+    question: "Where do you deliver?",
+    answer:
+      "We offer delivery in India, the United States and Australia. Select your country to see prices in your currency. Confirm shipping costs and delivery times for your address before ordering.",
+  },
+  {
+    id: "assembly",
+    question: "Will my cycle arrive fully assembled?",
+    answer:
+      "Some parts, such as the pedals or handlebars, may need fitting after delivery. Have a bike mechanic check the wheels, brakes and steering before your first ride.",
+  },
+  {
+    id: "helmet",
+    question: "How should a cycling helmet fit?",
+    answer:
+      "A helmet should sit level, about two fingers above your eyebrows. Adjust the straps so they form a V below each ear. Leave room for one or two fingers under the chin strap.",
+  },
 ];
