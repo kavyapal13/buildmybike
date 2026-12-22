@@ -1363,204 +1363,140 @@ footer .directory {
     font-size: 12px;
   }
 }
-.stories h2 {
-  font-weight: 540;
-  margin-bottom: clamp(24px, 3.4vw, 56px);
-  color: #121817;
+.deliveries {
+  --gap: clamp(10px, 1vw, 20px);
+  --photo: clamp(286px, 22vw, 410px);
 }
-.story-layout {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 12px;
-}
-.story-list,
-#story {
-  border-radius: 18px;
-  overflow: hidden;
-}
-.story-list {
-  display: grid;
-  grid-template-rows: repeat(5, 1fr);
-  border: 1px solid #dfe3e2;
-}
-.story-list button {
-  position: relative;
-  justify-content: flex-start;
-  padding: 0 9%;
-  gap: 7%;
-  color: #717978;
-  font-size: clamp(16px, 1.4vw, 23px);
-  letter-spacing: -0.035em;
-  font-weight: 680;
-  border-bottom: 1px solid #e2e5e4;
-}
-.story-list button:last-child {
-  border: none;
-}
-.story-list img {
-  width: 31%;
-  mix-blend-mode: multiply;
-  filter: grayscale(1);
-  opacity: 0.6;
-  transition: 0.3s;
-}
-.story-list button:is([aria-pressed="true"], :hover) {
-  background: #f7f8f7;
-  color: #071817;
-}
-.story-list button:is([aria-pressed="true"], :hover) img {
-  filter: none;
-  opacity: 1;
-}
-.story-list button[aria-pressed="true"]:after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: var(--o);
-}
-.story-list button:focus-visible {
-  outline-offset: -5px;
-}
-#story {
-  background: #041615;
-  color: #a2aeac;
-  display: grid;
-}
-#story figure {
+.deliveries .wrap {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
-  margin: 0;
-  padding: clamp(28px, 3vw, 50px);
-  gap: 48px;
-  animation: rise 0.36s;
+  gap: 12px;
+  margin-bottom: clamp(28px, 3vw, 60px);
 }
-#story blockquote {
-  font-size: clamp(23px, 2.12vw, 36px);
-  font-weight: 500;
-  line-height: 1.42;
-  letter-spacing: -0.035em;
+.deliveries h2 {
+  font-size: clamp(28px, 3.1vw, 56px);
+  font-weight: 580;
+  letter-spacing: -0.05em;
+  color: #1c1c1e;
+  line-height: 1.16;
 }
-#story strong {
-  font-weight: inherit;
-  color: white;
-}
-#story figcaption {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 16px;
-  border-top: 1px solid #ffffff26;
-  padding-top: 32px;
-  font-size: clamp(12px, 1vw, 16px);
-  line-height: 1.5;
-}
-.rider {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.rider span {
-  background: url("/riders.webp") no-repeat;
-  background-size: 500% 100%;
-  width: 54px;
-  aspect-ratio: 1;
+.motion-control {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #ccc;
   border-radius: 50%;
   flex: none;
 }
-#story b {
+.motion-control:hover {
+  color: #222;
+  background: var(--o);
+  border-color: var(--o);
+}
+.motion-control svg {
+  height: 18px;
+  fill: currentColor;
+}
+.delivery-strip,
+.delivery-set {
+  display: flex;
+}
+.delivery-strip {
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  overflow-anchor: none;
+  direction: ltr;
+}
+.delivery-strip::-webkit-scrollbar {
+  display: none;
+}
+.delivery-strip + .delivery-strip {
+  margin-top: var(--gap);
+}
+.delivery-set {
+  flex: none;
+  gap: var(--gap);
+  padding-right: var(--gap);
+}
+.delivery-card {
+  position: relative;
+  height: var(--photo);
+  width: max(var(--photo), 17vw);
+  border-radius: 14px;
+  overflow: hidden;
+  color: white;
+  text-align: left;
+  background: #252525;
+}
+.delivery-card:nth-child(3n + 2) {
+  width: max(calc(var(--photo) * 1.25), 21vw);
+}
+.delivery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  transition: transform 0.6s;
+}
+.delivery-card:hover img {
+  transform: scale(1.04);
+}
+.delivery-card:hover {
+  color: white;
+}
+.delivery-card:focus-visible {
+  outline: 3px solid var(--o);
+  outline-offset: -4px;
+}
+.delivery-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 26% 6% 6%;
+  background: linear-gradient(transparent, #0009 52%, #000d);
+  font-size: clamp(15px, 1.06vw, 20px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.delivery-caption b {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: white;
-  font-size: 1.14em;
-  font-weight: 600;
-  margin-bottom: 4px;
+  justify-content: space-between;
+  font-size: 0.8em;
+  font-weight: 550;
+  margin-top: 10px;
+  color: #fff;
 }
-#story button {
-  justify-content: flex-start;
-  text-align: left;
+.delivery-caption svg {
+  height: 18px;
 }
-#story button svg {
-  color: var(--o);
-  width: 19px;
-}
-#story button:hover b {
-  color: var(--o);
-}
-.story-note {
+.deliveries .sample-note {
+  margin: 14px auto 0;
   font-size: 12px;
-  color: #656b6b;
-  text-align: right;
-  margin-top: 12px;
+  color: #666;
 }
-@media (max-width: 1000px) {
-  .story-list button {
-    padding: 0 5%;
+@media (max-width: 700px) {
+  .deliveries {
+    --photo: clamp(230px, 65vw, 276px);
   }
-  .rider span {
-    width: 42px;
+  .deliveries h2 {
+    font-size: clamp(22px, 5.9vw, 30px);
   }
-  .rider {
-    gap: 9px;
+  .motion-control {
+    width: 40px;
+    height: 40px;
   }
-  #story figcaption {
-    padding-top: 22px;
+  .delivery-card {
+    border-radius: 10px;
   }
-}
-@media (max-width: 760px) {
-  .story-layout {
-    grid-template-columns: 1fr;
-    gap: 10px;
+  .delivery-caption {
+    font-size: 14px;
   }
-  .story-list {
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: auto;
+  .delivery-caption b {
+    margin-top: 6px;
   }
-  .story-list button {
-    border: 0;
-    border-right: 1px solid #e2e5e4;
-    justify-content: center;
-    padding: 6px 0;
-  }
-  .story-list img {
-    width: 85%;
-    max-width: 86px;
-  }
-  .story-list span {
-    display: none;
-  }
-  #story figure {
-    padding: 24px;
-    gap: 28px;
-  }
-  #story blockquote {
-    font-size: clamp(20px, 4.8vw, 25px);
-  }
-  .story-list,
-  #story {
-    border-radius: 12px;
-  }
-  .story-note {
-    text-align: left;
+  .deliveries .sample-note {
     font-size: 11px;
-  }
-}
-@media (max-width: 520px) {
-  #story figcaption {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  #story button {
-    padding-top: 16px;
-    border-top: 1px solid #ffffff26;
-  }
-  #story button div,
-  #story button b {
-    width: 100%;
-  }
-  #story button b {
-    justify-content: space-between;
   }
 }

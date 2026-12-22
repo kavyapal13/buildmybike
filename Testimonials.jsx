@@ -1,108 +1,132 @@
-import React, { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
+import { Pause, Play, ArrowUpRight } from "lucide-react";
 import { products } from "./data";
+import { stories } from "./stories";
 
-const stories = [
-  [
-    0,
-    "Priya Rao",
-    "Bengaluru, India",
-    "My daughter used to walk her bike up the hill by our house.",
-    "Once she figured out the gears on her Trailblazer, she rode all the way to the top.",
-    "Now she waits there for me.",
-  ],
-  [
-    3,
-    "Arjun Shah",
-    "Pune, India",
-    "Our Sunday ride starts on tarmac and ends on a rocky stretch by the lake.",
-    "The Summit feels steady on the loose gravel, even on the way down.",
-    "I finally enjoy that part of the ride.",
-  ],
-  [
-    4,
-    "Lucy Reed",
-    "Melbourne, Australia",
-    "I bought the Bloom to ride to the station.",
-    "The low frame makes it easy to hop on and off at every stop, and my work bag fits in the basket.",
-    "I use it for the weekend market too.",
-  ],
-  [
-    5,
-    "Marcus Hill",
-    "Austin, USA",
-    "I used to turn back at the bridge on our Saturday rides.",
-    "On the Aero I can settle into a rhythm and stay with the group for the whole loop.",
-    "Last week I even took the long way home.",
-  ],
-  [
-    1,
-    "Nikhil Das",
-    "Kochi, India",
-    "My son picked the blue Bolt and I added a helmet and bottle to the order.",
-    "I could see the discount on each accessory before I paid.",
-    "We had everything ready for his birthday ride.",
-  ],
-];
+function DeliveryRow({ row, paused, details }) {
+  const strip = useRef(null);
+  const [held, hold] = useState(false);
+  const [visible, show] = useState(false);
+  useEffect(() => {
+    const node = strip.current;
+    const observer = new IntersectionObserver(([entry]) =>
+      show(entry.isIntersecting),
+    );
+    observer.observe(node);
+    const resize = new ResizeObserver(() => {
+      const set = node.firstElementChild;
+      const offset = node.clientWidth < 700
+        ? (set.firstElementChild.offsetWidth - node.clientWidth) / 2
+        : row ? node.clientWidth * 0.13 : 0;
+      node.scrollLeft = set.offsetWidth + offset;
+    });
+    resize.observe(node);
+    return () => {
+      resize.disconnect();
+      observer.disconnect();
+    };
+  }, [row]);
+  useEffect(() => {
+    if (paused || held || !visible) return;
+    const el = strip.current;
+    let frame,
+      last = performance.now(),
+      x = el.scrollLeft;
+    function tick(now) {
+      const length = el.firstElementChild.offsetWidth;
+      if (Math.abs(el.scrollLeft - x) > 1) x = el.scrollLeft;
+      x += (row ? -1 : 1) * Math.min(60, now - last) * 0.027;
+      last = now;
+      if (x >= length * 1.75) x -= length;
+      if (x < length * 0.75) x += length;
+      el.scrollLeft = x;
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [row, paused, held, visible]);
+  return (
+    <div
+      ref={strip}
+      className="delivery-strip"
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") hold(true);
+      }}
+      onPointerLeave={() => hold(false)}
+      onTouchStart={() => hold(true)}
+      onTouchEnd={() => hold(false)}
+      onFocus={() => hold(true)}
+      onBlur={() => hold(false)}
+    >
+      {[0, 1, 2].map((copy) => (
+        <div className="delivery-set" key={copy} aria-hidden={copy !== 1}>
+          {stories[row].map(([photo, id, name, quote]) => {
+            const bike = products[id];
+            return (
+              <button
+                className="delivery-card"
+                key={photo}
+                tabIndex={copy === 1 ? 0 : -1}
+                onClick={() => details(bike)}
+              >
+                <img
+                  src={"/delivery" + photo + ".webp"}
+                  loading="lazy"
+                  alt=""
+                />
+                <span className="delivery-caption">
+                  <span>“{quote}”</span>
+                  <b>
+                    {name} · {bike.name}
+                    <ArrowUpRight />
+                  </b>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
 export default function Testimonials({ details }) {
-  const [active, setActive] = useState(0);
-  const [id, name, city, start, highlight, end] = stories[active];
-  const bike = products[id];
+  const [paused, setPaused] = useState(
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    function changed() {
+      setPaused(media.matches);
+    }
+    media.addEventListener("change", changed);
+    return () => media.removeEventListener("change", changed);
+  }, []);
   return (
     <section
+      className="section deliveries"
       id="testimonials"
-      className="wrap section reveal stories"
-      aria-labelledby="story-title"
+      aria-labelledby="delivery-title"
     >
-      <h2 id="story-title">What Customers Say</h2>
-      <div className="story-layout">
-        <div
-          className="story-list"
-          role="group"
-          aria-label="Select a bike to read its review"
+      <div className="wrap">
+        <h2 id="delivery-title">
+          New bikes, big smiles.
+          <br />
+          Delivery day with our riders.
+        </h2>
+        <button
+          className="motion-control"
+          aria-label={paused ? "Play testimonials" : "Pause testimonials"}
+          onClick={() => setPaused(!paused)}
         >
-          {stories.map(([key], i) => (
-            <button
-              key={key}
-              aria-pressed={i === active}
-              aria-controls="story"
-              aria-label={products[key].name}
-              onClick={() => setActive(i)}
-            >
-              <img loading="lazy" alt="" src={products[key].img} />
-              <span>{products[key].name}</span>
-            </button>
-          ))}
-        </div>
-        <div id="story" aria-live="polite" aria-atomic="true">
-          <figure key={id}>
-            <blockquote>
-              “{start} <strong>{highlight}</strong> {end}”
-            </blockquote>
-            <figcaption>
-              <div className="rider">
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundPosition: active * 25 + "% center" }}
-                />
-                <div>
-                  <b>{name}</b>
-                  {city}
-                </div>
-              </div>
-              <button onClick={() => details(bike)}>
-                <div>
-                  <b>
-                    {bike.name} <ArrowUpRight />
-                  </b>
-                  {bike.details}
-                </div>
-              </button>
-            </figcaption>
-          </figure>
-        </div>
+          {paused ? <Play /> : <Pause />}
+        </button>
       </div>
-      <div className="story-note">Sample reviews · Illustrative portraits</div>
+      {[0, 1].map((row) => (
+        <DeliveryRow key={row} row={row} paused={paused} details={details} />
+      ))}
+      <div className="wrap sample-note">
+        Sample reviews and AI-generated delivery photos
+      </div>
     </section>
   );
 }
