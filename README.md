@@ -1,6 +1,8 @@
 # Buildmybike
 
-[Open the Buildmybike website preview](https://buildmybike-preview-5cec4.retroanole256.chatgpt.site/) — Private preview. Sign in with a ChatGPT account that has access.
+[Open the Buildmybike website preview](https://buildmybike-preview-5cec4.retroanole256.chatgpt.site/) · [Kids’ Cycles](https://buildmybike-preview-5cec4.retroanole256.chatgpt.site/#kids)
+
+Both links open the private preview. Sign in with a ChatGPT account that has access.
 
 Use Node 22.12+ and run `npm ci` followed by `npm run dev`. Open http://localhost:3000. Run `npm run build` to regenerate dist. Serve dist at the web root over HTTP. With the dev server running and Chromium installed at /usr/bin/chromium, run `node verify.mjs` for responsive screenshots and a shopping flow smoke test.
 
