@@ -1496,6 +1496,7 @@ footer .directory {
   border-color: #dedcd7;
 }
 .question h3 {
+  font-size: clamp(22px, 3vw, 30px);
   margin: 0;
   display: block;
   line-height: 1.45;
@@ -1632,6 +1633,7 @@ footer .directory {
   padding: 8px 0;
 }
 .kids-copy h2 {
+  font-size: clamp(32px, 6vw, 60px);
   color: #1e1e1c;
   line-height: 0.98;
   margin: 22px 0 0;
