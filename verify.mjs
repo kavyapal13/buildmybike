@@ -34,7 +34,10 @@ await page
 await click("form button");
 console.log(await page.locator("dialog").innerText());
 await click(".bar button");
-await click('[aria-label="Next slide"]');
+if (await page.locator(".hero .controls").count())
+  throw Error("Unexpected hero carousel");
+await click(".film-toggle");
+await click(".film-toggle");
 console.log(await page.locator("h1").innerText());
 await click('[aria-label="Search"]');
 await page.locator("input").fill("mint");

@@ -90,7 +90,6 @@ small:before {
 nav,
 .icons,
 .actions,
-.controls,
 .heading,
 .bar,
 .row,
@@ -184,9 +183,7 @@ article,
   transition: opacity 0.75s;
   object-position: 65% center;
 }
-.hero > img.on {
-  opacity: 1;
-}
+
 .hero:after,
 .categories button:after {
   content: "";
@@ -219,32 +216,61 @@ small:before {
   width: 42px;
   background: currentColor;
 }
-h1,
-h2,
-h3,
 blockquote {
-  font-family: Gotham, "Montserrat Variable", sans-serif;
+  font-family: "Montserrat Variable", sans-serif;
   margin: 0;
   letter-spacing: -0.04em;
   line-height: 1.1;
   font-weight: 760;
 }
+body {
+  font-size: 18px;
+  line-height: 27px;
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Questrial", sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
 h1 {
-  font-size: clamp(52px, 5.05vw, 94px);
+  font-size: clamp(36px, 6.5vw, 70px);
   margin: 20px 0 18px;
-  line-height: 1.03;
-  letter-spacing: -0.047em;
-  font-weight: 810;
+}
+h2 {
+  font-size: clamp(32px, 4.8vw, 50px);
+}
+h3 {
+  font-size: clamp(22px, 3.4vw, 35px);
+}
+h4 {
+  font-size: clamp(21px, 3vw, 30px);
+}
+h5 {
+  font-size: clamp(19px, 2.5vw, 25px);
+}
+@media (max-width: 700px) {
+  h1 {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+  .card h3 {
+    font-size: clamp(18px, 4.8vw, 22px);
+  }
 }
 em {
   font-style: normal;
 }
 p {
-  line-height: 1.65;
   color: #626262;
+  font-size: 18px;
+  line-height: 27px;
 }
 .copy p {
-  font-size: clamp(16px, 1.28vw, 22px);
   color: #fff;
   margin: 0 0 32px;
 }
@@ -274,44 +300,6 @@ p {
 .outline:hover {
   background: white;
   color: #222;
-}
-.controls {
-  position: absolute;
-  bottom: 6%;
-  gap: 12px;
-  font-size: 13px;
-  color: #ddd;
-}
-.controls > button {
-  width: 42px;
-  height: 42px;
-  border: 1px solid #fffa;
-  border-radius: 50%;
-  color: white;
-}
-.controls > button:hover {
-  background: var(--o);
-  border-color: var(--o);
-}
-.controls b {
-  margin-left: 12px;
-  color: white;
-}
-.controls div {
-  display: flex;
-}
-.controls div button {
-  width: 36px;
-  height: 32px;
-}
-.controls div button:before {
-  content: "";
-  width: 100%;
-  height: 3px;
-  background: #fff6;
-}
-.controls div button.active:before {
-  background: var(--o);
 }
 .trust {
   background: #f8f8f7;
@@ -347,9 +335,7 @@ p {
 .section {
   margin-top: var(--space);
 }
-h2 {
-  font-size: clamp(32px, 2.85vw, 50px);
-}
+
 .heading {
   margin-bottom: 32px;
 }
@@ -452,7 +438,6 @@ article .fav {
 }
 h3 {
   margin: 22px 0 8px;
-  font-size: 21px;
   display: flex;
   justify-content: space-between;
 }
@@ -476,7 +461,6 @@ small + h2 {
 .center p {
   max-width: 790px;
   margin: 24px auto 0;
-  font-size: 17px;
 }
 .faq {
   display: grid;
@@ -570,7 +554,6 @@ article .fav {
 }
 h3 {
   margin: 22px 0 8px;
-  font-size: 21px;
   display: flex;
   justify-content: space-between;
 }
@@ -594,7 +577,6 @@ small + h2 {
 .center p {
   max-width: 790px;
   margin: 24px auto 0;
-  font-size: 17px;
 }
 blockquote {
   font-size: 26px;
@@ -625,9 +607,7 @@ dialog::backdrop {
   min-height: 100%;
   padding: 0 28px 32px;
 }
-.sheet h2 {
-  font-size: 26px;
-}
+
 .bar {
   position: sticky;
   top: 0;
@@ -784,9 +764,7 @@ form input {
   .hero:after {
     background: linear-gradient(90deg, #0009, transparent);
   }
-  h1 {
-    font-size: 45px;
-  }
+
   .btn {
     font-size: 14px;
     padding: 0 18px;
@@ -898,13 +876,10 @@ form input {
     width: 32px;
   }
   h1 {
-    font-size: clamp(36px, 9.7vw, 54px);
     margin: 14px 0 10px;
   }
   .copy p {
-    font-size: 14px;
     margin-bottom: 20px;
-    line-height: 1.45;
     max-width: 310px;
   }
   .actions {
@@ -921,17 +896,6 @@ form input {
     gap: 6px;
   }
   .btn svg {
-    width: 18px;
-  }
-  .controls {
-    bottom: 22px;
-    font-size: 12px;
-  }
-  .controls > button {
-    height: 34px;
-    width: 34px;
-  }
-  .controls svg {
     width: 18px;
   }
   .trust .wrap {
@@ -955,9 +919,7 @@ form input {
   .trust a div {
     width: auto;
   }
-  h2 {
-    font-size: 26px;
-  }
+
   .heading {
     margin-bottom: 22px;
     gap: 12px;
@@ -1013,7 +975,6 @@ form input {
     width: 17px;
   }
   h3 {
-    font-size: 16px;
     margin: 12px 0 6px;
   }
   .card svg {
@@ -1024,9 +985,6 @@ form input {
     font-size: 12px;
     min-height: 38px;
     margin: 0;
-  }
-  .center p {
-    font-size: 15px;
   }
 
   footer .wrap {
@@ -1074,8 +1032,6 @@ footer .directory {
 }
 .directory h3 {
   margin: 10px 0 12px;
-  font-size: 18px;
-  letter-spacing: -0.025em;
 }
 .directory p {
   margin: 0;
@@ -1225,9 +1181,7 @@ footer .directory {
   .directory p {
     max-width: none;
   }
-  .directory h3 {
-    font-size: 16px;
-  }
+
   .directory button,
   .directory a {
     min-height: 42px;
@@ -1267,9 +1221,6 @@ footer .directory {
   margin-bottom: clamp(28px, 3vw, 60px);
 }
 .deliveries h2 {
-  font-size: clamp(28px, 3.1vw, 56px);
-  font-weight: 580;
-  letter-spacing: -0.05em;
   color: #1c1c1e;
   line-height: 1.16;
 }
@@ -1372,9 +1323,7 @@ footer .directory {
   .deliveries {
     --photo: clamp(230px, 65vw, 276px);
   }
-  .deliveries h2 {
-    font-size: clamp(22px, 5.9vw, 30px);
-  }
+
   .motion-control {
     width: 40px;
     height: 40px;
@@ -1415,18 +1364,13 @@ footer .directory {
   color: #625d55;
 }
 .ride-copy h2 {
-  font-size: clamp(40px, 4.6vw, 76px);
-  font-weight: 580;
-  letter-spacing: -0.055em;
   margin: 22px 0;
 }
 .ride-copy p {
   max-width: 490px;
   width: 90%;
   margin: 0 auto 30px;
-  line-height: 1.6;
   color: #56524e;
-  font-size: clamp(15px, 1.14vw, 18px);
 }
 .snapshot {
   --angle: 6deg;
@@ -1495,11 +1439,9 @@ footer .directory {
     width: 92%;
   }
   .ride-copy h2 {
-    font-size: clamp(30px, 7.9vw, 42px);
     margin: 14px 0;
   }
   .ride-copy p {
-    font-size: 14px;
     margin-bottom: 22px;
   }
   .snapshot {
@@ -1525,15 +1467,10 @@ footer .directory {
   overflow-anchor: none;
 }
 .faq-intro h2 {
-  font-size: clamp(36px, 3.55vw, 60px);
-  font-weight: 580;
   line-height: 1.07;
-  letter-spacing: -0.055em;
   color: #202020;
 }
 .faq-intro p {
-  font-size: clamp(15px, 1.19vw, 18px);
-  line-height: 1.55;
   margin: 20px 0 32px;
   max-width: 480px;
 }
@@ -1561,9 +1498,6 @@ footer .directory {
 .question h3 {
   margin: 0;
   display: block;
-  font-size: clamp(16px, 1.2vw, 19px);
-  font-weight: 620;
-  letter-spacing: -0.02em;
   line-height: 1.45;
 }
 .question button {
@@ -1620,9 +1554,7 @@ footer .directory {
 .answer p {
   margin: 0;
   padding: 0 48px 22px 24px;
-  line-height: 1.65;
   color: #515151;
-  font-size: clamp(15px, 1.08vw, 17px);
   font-weight: 450;
 }
 @media (max-width: 900px) {
@@ -1648,9 +1580,7 @@ footer .directory {
   .faq-intro {
     display: block;
   }
-  .faq-intro h2 {
-    font-size: 34px;
-  }
+
   .faq-intro p {
     margin: 14px 0 20px;
   }
@@ -1702,10 +1632,7 @@ footer .directory {
   padding: 8px 0;
 }
 .kids-copy h2 {
-  font-size: clamp(46px, 5.12vw, 82px);
   color: #1e1e1c;
-  font-weight: 740;
-  letter-spacing: -0.065em;
   line-height: 0.98;
   margin: 22px 0 0;
 }
@@ -1724,8 +1651,6 @@ footer .directory {
 .kids-copy p {
   max-width: 410px;
   color: #494946;
-  line-height: 1.55;
-  font-size: clamp(15px, 1.17vw, 18px);
   margin: clamp(30px, 2.6vw, 42px) 0 26px;
 }
 .kids-actions {
@@ -1805,12 +1730,10 @@ footer .directory {
     aspect-ratio: 0.86;
   }
   .kids-copy h2 {
-    font-size: clamp(31px, 8.75vw, 45px);
     margin-top: 16px;
   }
   .kids-copy p {
     margin: 24px auto 18px;
-    font-size: 14px;
   }
   .kids-band {
     padding: 36px 0;
@@ -1893,12 +1816,7 @@ footer .directory {
     );
 }
 .family h1 {
-  font-weight: 730;
-  font-size: clamp(48px, 4.75vw, 86px);
   line-height: 1.06;
-}
-.family h1 em {
-  color: white;
 }
 .family .copy p {
   font-weight: 550;
@@ -1927,9 +1845,7 @@ footer .directory {
   .hero {
     height: 550px;
   }
-  .family h1 {
-    font-size: 5.5vw;
-  }
+
   .ride-film {
     object-position: 44% center;
   }
@@ -1959,13 +1875,7 @@ footer .directory {
       #101613 63%
     );
   }
-  .hero:not(.family) > img {
-    top: 48px;
-    height: 54%;
-  }
-  .family h1 {
-    font-size: clamp(34px, 9.5vw, 52px);
-  }
+
   .film-toggle {
     bottom: 22px;
     width: 36px;
@@ -2016,14 +1926,11 @@ footer .directory {
 }
 .about-intro h2,
 .about-gear h3 {
-  font-weight: 820;
   color: #1c1c1b;
-  letter-spacing: -0.06em;
   line-height: 1;
   text-transform: uppercase;
 }
 .about-intro h2 {
-  font-size: clamp(36px, 4.48vw, 72px);
   margin: 20px 0 32px;
 }
 .period {
@@ -2056,8 +1963,6 @@ footer .directory {
   background: white;
 }
 .about-brand p {
-  font-size: clamp(15px, 1.12vw, 18px);
-  line-height: 1.55;
   color: #414141;
   margin: 0;
 }
@@ -2084,7 +1989,6 @@ footer .directory {
   padding: clamp(24px, 3vw, 48px);
 }
 .about-gear h3 {
-  font-size: clamp(27px, 2.95vw, 46px);
   margin: 0;
 }
 .gear-strip {
@@ -2226,9 +2130,7 @@ footer .directory {
   .about-gear {
     grid-column: 1;
   }
-  .about-intro h2 {
-    font-size: 3.95vw;
-  }
+
   .gear-strip {
     background: none;
     padding: 0;
@@ -2247,9 +2149,7 @@ footer .directory {
     grid-row: 1;
     padding: 0;
   }
-  .about-intro h2 {
-    font-size: clamp(32px, 9vw, 52px);
-  }
+
   .about-photos {
     min-height: 0;
     height: clamp(240px, 68vw, 340px);

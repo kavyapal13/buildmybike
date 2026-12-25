@@ -27,35 +27,6 @@ export const products = [
   bike: id < 6,
   img: "/p" + id + ".webp",
 }));
-export const slides = [
-  [
-    "hero",
-    "Family rides",
-    "Ride together.",
-    "Grow together.",
-    "Find a bike for every rider in the family.",
-    "Buy Kids’ Cycles",
-    0,
-  ],
-  [
-    "slide0",
-    "Mountain cycles",
-    "Go beyond",
-    "the pavement.",
-    "Find your next ride for rocky climbs and fast descents.",
-    "Shop Mountain Cycles",
-    4,
-  ],
-  [
-    "slide1",
-    "Cycle + gear offer",
-    "Add gear.",
-    "Save 30%.",
-    "Get 30% off accessories when you buy any cycle.",
-    "Shop Accessories",
-    6,
-  ],
-];
 export const markets = [
   ["India", "INR", 1],
   ["United States", "USD", 0.012],

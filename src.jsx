@@ -10,7 +10,6 @@ import {
   ArrowRight,
   Pause,
   Play,
-  ArrowLeft,
   ArrowUpRight,
   ChevronDown,
   Globe,
@@ -29,8 +28,9 @@ import {
   Check,
 } from "lucide-react";
 import "@fontsource-variable/montserrat";
+import "@fontsource/questrial/latin-400.css";
 import "./style.css";
-import { categories, products, markets, slides, faq } from "./data";
+import { categories, products, markets, faq } from "./data";
 
 function useSaved(key, initial) {
   const [val, set] = useState(() => {
@@ -49,8 +49,6 @@ function useSaved(key, initial) {
 }
 const gear = [6, 8, 9, 10, 7, 11].map((id) => products[id]);
 function Hero({ shop }) {
-  const [index, set] = useState(0),
-    start = useRef();
   const video = useRef(null);
   const [paused, setPaused] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -73,24 +71,14 @@ function Hero({ shop }) {
   }, []);
   useEffect(() => {
     const el = video.current;
-    if (index === 0 && inView && !paused && !failed) {
+    if (inView && !paused && !failed) {
       el.play().catch((error) => {
         if (error.name !== "AbortError") setPaused(true);
       });
     } else el.pause();
-  }, [paused, index, inView, failed]);
-  const [photo, label, line, accent, copy, cta, cat] = slides[index];
-  const move = (dir) => set((index + dir + slides.length) % slides.length);
+  }, [paused, inView, failed]);
   return (
-    <section
-      className={index === 0 ? "hero family" : "hero"}
-      aria-label="Featured offers"
-      onTouchStart={(e) => (start.current = e.touches[0].clientX)}
-      onTouchEnd={(e) => {
-        let diff = start.current - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > 65) move(Math.sign(diff));
-      }}
-    >
+    <section className="hero family" aria-label="Family rides">
       <Photo
         src="/family-ride.webp"
         alt=""
@@ -109,30 +97,18 @@ function Hero({ shop }) {
         src="/family-ride.mp4"
         onError={() => setFailed(true)}
       />
-      {slides.map(
-        ([img], i) =>
-          i > 0 && (
-            <Photo
-              key={img}
-              src={"/" + img + ".webp"}
-              alt=""
-              className={index === i ? "on" : ""}
-              fetchPriority={i ? "low" : "high"}
-            />
-          ),
-      )}
       <div className="wrap heroInner">
-        <div key={photo} className="copy" aria-live="polite">
-          <small>{label}</small>
+        <div className="copy">
+          <small>Family rides</small>
           <h1>
-            {line}
+            Ride together.
             <br />
-            <em>{accent}</em>
+            Grow together.
           </h1>
-          <p>{copy}</p>
+          <p>Find a bike for every rider in the family.</p>
           <div className="actions">
-            <button className="btn" onClick={() => shop(cat)}>
-              {cta}
+            <button className="btn" onClick={() => shop(0)}>
+              Buy Kids’ Cycles
               <ArrowRight />
             </button>
             <a href="#categories" className="btn outline">
@@ -140,7 +116,7 @@ function Hero({ shop }) {
             </a>
           </div>
         </div>
-        {index === 0 && !failed && (
+        {!failed && (
           <button
             className="film-toggle"
             aria-label={paused ? "Play family ride" : "Pause family ride"}
@@ -149,26 +125,6 @@ function Hero({ shop }) {
             {paused ? <Play /> : <Pause />}
           </button>
         )}
-        <div className="controls">
-          <button aria-label="Previous slide" onClick={() => move(-1)}>
-            <ArrowLeft />
-          </button>
-          <button aria-label="Next slide" onClick={() => move(1)}>
-            <ArrowRight />
-          </button>
-          <b>0{index + 1}</b>
-          <div>
-            {slides.map((s, i) => (
-              <button
-                key={i}
-                aria-label={"Slide " + (i + 1)}
-                onClick={() => set(i)}
-                className={index === i ? "active" : ""}
-              />
-            ))}
-          </div>
-          03
-        </div>
       </div>
     </section>
   );
