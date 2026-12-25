@@ -224,8 +224,8 @@ blockquote {
   font-weight: 760;
 }
 body {
-  font-size: 18px;
-  line-height: 27px;
+  font-size: 16px;
+  line-height: 25px;
 }
 h1,
 h2,
@@ -267,8 +267,8 @@ em {
 }
 p {
   color: #626262;
-  font-size: 18px;
-  line-height: 27px;
+  font-size: 16px;
+  line-height: 25px;
 }
 .copy p {
   color: #fff;
